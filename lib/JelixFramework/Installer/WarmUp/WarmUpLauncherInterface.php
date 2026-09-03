@@ -1,7 +1,7 @@
 <?php
 /**
  * @author      Laurent Jouanneau
- * @copyright   2023-2025 Laurent Jouanneau
+ * @copyright   2023-2026 Laurent Jouanneau
  *
  * @see        http://www.jelix.org
  * @licence     GNU Lesser General Public Licence see LICENCE file or http://www.gnu.org/licenses/lgpl.html
@@ -28,7 +28,7 @@ interface WarmUpLauncherInterface
     const STEP_MODULE_INSTALL = 2;
 
     /**
-     * @var int the launch() method is called after each module installation
+     * @var int the launch() method is called after each module uninstallation
      */
     const STEP_MODULE_UNINSTALL = 4;
 

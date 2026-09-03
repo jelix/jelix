@@ -2,7 +2,7 @@
 
 /**
  * @author    Laurent Jouanneau
- * @copyright 2024-2025 Laurent Jouanneau
+ * @copyright 2024-2026 Laurent Jouanneau
  *
  * @see       https://www.jelix.org
  *
@@ -49,9 +49,9 @@ class ConfigurationWarmUp implements WarmUpLauncherInterface
             $config = $compiler->readStaticConfiguration($this->app->getFrameworkConfig());
 
             // if bytecode cache is enabled, it's better to store configuration
-            // as PHP code, reading performance are much better than reading
-            // an ini file (266 times less). However, if bytecode cache is disabled,
-            // reading performance are better with ini : 32% better. Json is only 22% better.
+            // as PHP code, reading performance is much better than reading
+            // an ini file (266 times less). However, if the bytecode cache is disabled,
+            // reading performance is better with ini: 32% better. Json is only 22% better.
             if (BYTECODE_CACHE_EXISTS) {
                 if ($f = @fopen($staticConfigFile, 'wb')) {
                     fwrite($f, '<?php return '.var_export(get_object_vars($config), true).";\n?>");

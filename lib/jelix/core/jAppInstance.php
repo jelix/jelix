@@ -13,6 +13,7 @@ use Jelix\Core\Config;
 use Jelix\Core\Config\FrameworkRuntimeConfig;
 use Jelix\Core\Infos\FrameworkInfos;
 use Jelix\Core\Services;
+use DI\Container;
 
 /**
  * Store some application parameter for the current application.
@@ -77,6 +78,12 @@ class jAppInstance
      * @var Services
      */
     protected $_services;
+
+    /**
+     * Container for injection dependencies
+     * @var DI\Container
+     */
+    protected $_container;
 
     /**
      * @var FrameworkInfos
@@ -588,6 +595,35 @@ class jAppInstance
     public function reloadServices()
     {
         $this->_services = new Services();
+    }
+
+    public function container(): Container
+    {
+        if ($this->_container === null) {
+            $builder = new \DI\ContainerBuilder();
+            if (jApp::config()->compilation['force']) {
+                $builder->useAutowiring(true);
+                $builder->useAttributes(true);
+                $definitions = [LIB_PATH.'php-di.php'];
+                foreach($this->getEnabledModulesPaths() as $modulePath) {
+                    $path = $modulePath.DIRECTORY_SEPARATOR.'php-di.php';
+                    if (file_exists($path)) {
+                        $definitions[] = $path;
+                    }
+                }
+                $path = $this->appPath.'app/system/php-di.php';
+                if (file_exists($path)) {
+                    $definitions[] = $path;
+                }
+                $builder->addDefinitions($definitions);
+            } else {
+                $builder->enableCompilation($this->varLibPath . 'di/cache');
+                $builder->writeProxiesToFile(true, $this->varLibPath . 'di/proxies');
+            }
+
+            $this->_container = $builder->build();
+        }
+        return $this->_container;
     }
 
     /**
