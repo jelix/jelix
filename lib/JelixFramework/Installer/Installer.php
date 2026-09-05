@@ -126,7 +126,7 @@ class Installer
         $this->globalSetup = $globalSetup;
 
         $this->mainEntryPoint = $globalSetup->getMainEntryPoint();
-        $this->warmUp = new WarmUp(\jApp::app(), $globalSetup->getFrameworkInfos());
+
     }
 
     public static function setModuleAsInstalled($moduleName, $initialVersion, $versionDate)
@@ -192,6 +192,7 @@ class Installer
     {
         $this->notice('install.start');
         \jApp::setConfig($this->mainEntryPoint->getConfigObj(), $this->globalSetup->getFrameworkConfig());
+        $this->warmUp = new WarmUp(\jApp::app(), $this->globalSetup->getFrameworkInfos());
 
         if ($this->globalSetup->getFrameworkInfos()->isInstallersDisabled()) {
             $this->notice('install.installers.disabled');

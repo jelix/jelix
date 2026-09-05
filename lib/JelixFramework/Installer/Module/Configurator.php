@@ -125,6 +125,16 @@ class Configurator implements ConfiguratorInterface
     }
 
     /**
+     * List of warmup launcher class names to register
+     *
+     * @return string[]
+     */
+    public function getWarmupLauncherClasses()
+    {
+        return array();
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function preConfigure(PreConfigurationHelpers $helpers)

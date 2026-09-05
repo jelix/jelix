@@ -56,10 +56,15 @@ class WarmUp
         $this->warmUpLaunchers[] = new FormsWarmup($app);
         $this->warmUpLaunchers[] = new TemplateWarmup($app);
         $this->warmUpLaunchers[] = new DaoWarmup($app);
+
+        $customLaunchers = $frameworkInfos->getWarmUpLauncherClasses();
+        foreach ($customLaunchers as $launcherClass) {
+            $this->warmUpLaunchers[] = new $launcherClass($app);
+        }
     }
 
     /**
-     * Launch warmup component that are belongs to the corresponding step.
+     * Launch warmup components that are belonged to the corresponding step.
      *
      * @param array $modulesList list of modules to process.
      * @param int $step one of WarmUpLauncherInterface::STEP_ const
@@ -82,7 +87,7 @@ class WarmUp
     {
         $filePlace = $this->getFilePlace($file);
         if (!$filePlace) {
-            echo "place not found\n";
+            //echo "place not found\n";
             return false;
         }
 
@@ -90,14 +95,14 @@ class WarmUp
         foreach($this->warmUpLaunchers as $warmUpLauncher){
             if ($warmUpLauncher->doesItSupportFile($filePlace)) {
                 $launcher = $warmUpLauncher;
-                echo get_class($warmUpLauncher)." is launched on given file\n";
+                //echo get_class($warmUpLauncher)." is launched on given file\n";
                 break;
             }
-            echo get_class($warmUpLauncher)." dont support file\n";
+            //echo get_class($warmUpLauncher)." dont support file\n";
         }
 
         if (!$launcher) {
-            echo "launcher not found\n";
+            //echo "launcher not found\n";
             return false;
         }
 

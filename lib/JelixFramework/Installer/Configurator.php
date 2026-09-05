@@ -488,6 +488,11 @@ class Configurator
             );
         }
 
+        $warmUpClasses = $configurator->getWarmupLauncherClasses();
+        if (count($warmUpClasses) > 0) {
+            $this->globalSetup->registerWarmupLauncherClasses($warmUpClasses);
+        }
+
         if ($this->globalSetup->forLocalConfiguration()) {
             $mapModifier = $this->globalSetup->getLocalUrlModifier();
         }
@@ -533,6 +538,11 @@ class Configurator
 
         $this->globalSetup->getLocalUrlModifier()->removeAllUrlOfModule($configurator->getModuleName());
         $this->globalSetup->getUrlModifier()->removeAllUrlOfModule($configurator->getModuleName());
+
+        $warmUpClasses = $configurator->getWarmupLauncherClasses();
+        if (count($warmUpClasses) > 0) {
+            $this->globalSetup->unregisterWarmupLauncherClasses($warmUpClasses);
+        }
 
         $configurator->unconfigure($configHelpers);
         $prefix = $this->globalSetup->getCurrentModulePath().'install/';

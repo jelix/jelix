@@ -24,6 +24,9 @@ New features
   - forms
   - template files having the `ctpl` extension (syntax v2 of Castor)
   - Daos
+- if you need to generate some files after the installation, like compilation as for forms, daos etc, 
+  you can declare a class (into the module configurator) that implements the `Jelix\Installer\WarmUp\WarmupLauncherInterface`
+  interface, and it will be called during the warmup step of the installation or by the file watcher.
 
 - The `charset` configuration property is deprecated. You should keep the default value
   to UTF-8. If not, convert your locales and other data to UTF-8 as the support

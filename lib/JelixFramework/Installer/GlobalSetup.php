@@ -910,6 +910,23 @@ class GlobalSetup
         $this->installerIni->removeValue($moduleName.'.contexts', '__modules_data');
     }
 
+    public function registerWarmupLauncherClasses($classes)
+    {
+        if ($this->forLocalConfiguration()) {
+            $this->frameworkInfos->addLocalWarmUpLauncherClasses($classes);
+        }
+        else {
+            $this->frameworkInfos->addWarmUpLauncherClasses($classes);
+        }
+        $this->frameworkInfos->save();
+    }
+
+    public function unregisterWarmupLauncherClasses($classes)
+    {
+        $this->frameworkInfos->removeWarmUpLauncherClasses($classes);
+        $this->frameworkInfos->save();
+    }
+
     /**
      * @param IniModifier $config
      * @param string      $name       the name of webassets
