@@ -10,7 +10,7 @@
         <homepageURL>http://jelix.org</homepageURL>
     </info>
     <dependencies>
-        <jelix minversion="1.8.30-pre" maxversion="1.8.30"/>
-        <module name="jelix_tests" minversion="1.8.30-pre" maxversion="1.8.30-pre"/>
+        <jelix minversion="1.8.30" maxversion="1.8.31"/>
+        <module name="jelix_tests" minversion="1.8.30" maxversion="1.8.30"/>
     </dependencies>
 </module>
