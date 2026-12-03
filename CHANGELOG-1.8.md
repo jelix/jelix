@@ -4,6 +4,9 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.30
+------
+
 - fix(webassets) bad support of revision parameters on module assets.
 - fix usage of deprecated functions with PHP 8.6
 - fix installer: `.dbprofile` into the module configuration was not taken account when the module installer
