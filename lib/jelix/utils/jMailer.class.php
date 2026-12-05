@@ -11,7 +11,7 @@
  * @author      Laurent Jouanneau
  * @contributor Kévin Lepeltier, GeekBay, Julien Issler
  *
- * @copyright   2006-2022 Laurent Jouanneau
+ * @copyright   2006-2026 Laurent Jouanneau
  * @copyright   2008 Kévin Lepeltier, 2009 Geekbay
  * @copyright   2010-2015 Julien Issler
  *
@@ -47,7 +47,7 @@ class jMailer extends \PHPMailer\PHPMailer\PHPMailer
      */
     protected $bodyTpl = '';
 
-    protected $defaultLang;
+    protected static $defaultLang;
 
     /**
      * the path of the directory where to store mails
@@ -121,7 +121,7 @@ class jMailer extends \PHPMailer\PHPMailer\PHPMailer
     public function __construct()
     {
         $config = jApp::config();
-        $this->defaultLang = $config->locale;
+        self::$defaultLang = $config->locale;
         $this->CharSet = $config->charset;
         if ($config->mailer['mailerType']) {
             $this->Mailer = $config->mailer['mailerType'];
@@ -509,17 +509,17 @@ class jMailer extends \PHPMailer\PHPMailer\PHPMailer
         return 'no-ip';
     }
 
-    public function setLanguage($lang_type = 'en', $lang_path = 'language/')
+    public static function setLanguage($langcode = 'en', $lang_path = 'language/')
     {
-        $lang = explode('_', $lang_type);
+        $lang = explode('_', $langcode);
 
         return parent::SetLanguage($lang[0], $lang_path);
     }
 
-    protected function lang($key)
+    protected static function lang($key)
     {
-        if (count($this->language) < 1) {
-            $this->SetLanguage($this->defaultLang); // set the default language
+        if (count(self::$language) < 1) {
+            self::setLanguage(self::$defaultLang); // set the default language
         }
 
         return parent::lang($key);
@@ -586,9 +586,13 @@ class jMailer extends \PHPMailer\PHPMailer\PHPMailer
             }
         }
         $html = preg_replace('/<(head|title|style|script)[^>]*>.*?<\/\\1>/si', '', $html);
-
+        // drop anything after the end of the body section
+        $bodyEnd = stripos($html, '</body>');
+        if (false !== $bodyEnd) {
+            $html = substr($html, 0, $bodyEnd);
+        }
         return html_entity_decode(
-            trim(strip_tags($html)),
+            trim(strip_tags($html), self::TRIM_CHARACTERS),
             ENT_QUOTES,
             $this->CharSet
         );

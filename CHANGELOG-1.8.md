@@ -4,6 +4,15 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.31
+------
+
+- Security: Upgrade PHPMailer to  7.4.1
+- Breaking change because of PHPMailer: `jMailer::setLanguage()`, `jMailer::$defaultLang` 
+  and some protected methods/properties about language, are static from now.
+- jDao: fix SQLite single-quote escaping in `jDaoGenerator::buildUpdateUserQuery()` (patch by José Macau)
+
+
 1.8.30
 ------
 
