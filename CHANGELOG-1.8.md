@@ -4,6 +4,9 @@ Changes into Jelix 1.8
 Next
 ----
 
+- new method `jResponseHtml::addBodyClass()`
+
+
 1.8.31
 ------
 

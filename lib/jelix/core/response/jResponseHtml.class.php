@@ -667,6 +667,16 @@ class jResponseHtml extends jResponseBasicHtml
         }
     }
 
+    public function addBodyClass($class)
+    {
+        if (!isset($this->bodyTagAttributes['class'])) {
+            $this->bodyTagAttributes['class'] = $class;
+        }
+        else {
+            $this->bodyTagAttributes['class'] .= $class;
+        }
+    }
+
     /**
      * add inline javascript code (inside a <script> tag).
      *
