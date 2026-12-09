@@ -7,7 +7,7 @@
  * @author      Laurent Jouanneau
  * @contributor Loic Mathaud
  *
- * @copyright   2005-2023 Laurent Jouanneau, 2006 Loic Mathaud
+ * @copyright   2005-2026 Laurent Jouanneau, 2006 Loic Mathaud
  *
  * @see        http://www.jelix.org
  * @licence  http://www.gnu.org/licenses/lgpl.html GNU Lesser General Public Licence, see LICENCE file
@@ -73,11 +73,20 @@ abstract class jController
     protected $request;
 
     /**
+     * @var array list of attributes to set on the request
+     */
+    protected $requestAttributes = array();
+
+
+    /**
      * @param jRequest $request the current request object
      */
     public function __construct($request)
     {
         $this->request = $request;
+        if ($this->requestAttributes) {
+            $this->request->addAttributes($this->requestAttributes);
+        }
     }
 
     /**
