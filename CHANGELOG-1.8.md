@@ -5,7 +5,10 @@ Next
 ----
 
 - new method `jResponseHtml::addBodyClass()`
-
+- Requests objects have now attributes, that could be set via the new protected properties of
+  controllers, `$requestAttributes`, or set by other router plugins or middlewares. These attributes can be used as data
+  parameters for any components who need them. 
+- new `jRequest` methods: `setAttribute()`, `addAttributes()`, `getAttribute()` and `getAttributes()`. 
 
 1.8.31
 ------
