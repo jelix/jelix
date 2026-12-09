@@ -4,6 +4,24 @@ Changes into Jelix 1.8
 Next
 ----
 
+- new method `jResponseHtml::addBodyClass()`
+- Requests objects have now attributes, that could be set via the new protected properties of
+  controllers, `$requestAttributes`, or set by other router plugins or middlewares. These attributes can be used as data
+  parameters for any components who need them. 
+- new `jRequest` methods: `setAttribute()`, `addAttributes()`, `getAttribute()` and `getAttributes()`. 
+
+1.8.31
+------
+
+- Security: Upgrade PHPMailer to  7.4.1
+- Breaking change because of PHPMailer: `jMailer::setLanguage()`, `jMailer::$defaultLang` 
+  and some protected methods/properties about language, are static from now.
+- jDao: fix SQLite single-quote escaping in `jDaoGenerator::buildUpdateUserQuery()` (patch by José Macau)
+
+
+1.8.30
+------
+
 - fix(webassets) bad support of revision parameters on module assets.
 - fix usage of deprecated functions with PHP 8.6
 - fix installer: `.dbprofile` into the module configuration was not taken account when the module installer

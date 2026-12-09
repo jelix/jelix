@@ -6,7 +6,7 @@
  * @author     Laurent Jouanneau
  * @contributor Yannick Le Guédart, Julien Issler
  *
- * @copyright  2005-2020 Laurent Jouanneau, 2010 Yannick Le Guédart, 2016 Julien Issler
+ * @copyright  2005-2026 Laurent Jouanneau, 2010 Yannick Le Guédart, 2016 Julien Issler
  *
  * @see        http://www.jelix.org
  * @licence    GNU Lesser General Public Licence see LICENCE file or http://www.gnu.org/licenses/lgpl.html
@@ -106,6 +106,17 @@ abstract class ClientRequest
      * @var \Jelix\Routing\UrlMapping\UrlActionMapper
      */
     protected $urlMapper;
+
+    /**
+     * Some attributes related to the request
+     *
+     * They are set by any component processing the request (the router,
+     * the router plugins, the controllers etc). These attributes can be used as data
+     * parameters for any components who need them.
+     *
+     * @var array
+     */
+    protected $attributes = array();
 
     public function __construct()
     {
@@ -542,5 +553,51 @@ abstract class ClientRequest
         $this->_generateHeaders();
 
         return $this->_headers;
+    }
+
+    /**
+     * Set the value of an attribute
+     *
+     * @param string $name
+     * @param mixed $value
+     * @return void
+     */
+    public function setAttribute($name, $value)
+    {
+        $this->attributes[$name] = $value;
+    }
+
+    /**
+     * Merge given attributes array to the existing list of attributes
+     *
+     * @param array $attributes
+     * @return void
+     */
+    public function addAttributes(array $attributes)
+    {
+        $this->attributes = array_merge($this->attributes, $attributes);
+    }
+
+    /**
+     * Returns an attribute
+     *
+     * @param string $name
+     * @param mixed|null $default  value to return if the attribute does not exists.
+     * @return mixed|null The value of the attribute. Null it not found.
+     */
+    public function getAttribute($name, $default = null)
+    {
+        if (isset($this->attributes[$name])) {
+            return $this->attributes[$name];
+        }
+        return $default;
+    }
+
+    /**
+     * @return array all attributes
+     */
+    public function getAttributes()
+    {
+        return $this->attributes;
     }
 }
