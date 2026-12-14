@@ -89,6 +89,20 @@ class defaultCtrl extends jController
      */
     protected $filteredProperties = array('login');
 
+    /**
+     * Sorting of the list on one property at a time.
+     *
+     * When false (default), the sorting is cumulative: each clicked property is added
+     * after the previous ones, and a third click on a property removes it from the sorting.
+     * When true, a click on a property sorts the list on it only (the login is kept as a
+     * second criteria), and a second click reverses the order.
+     *
+     * Can be configured into the `listOrderOnOneProperty` of the `[jauthdb_admin]` section of the application configuration.
+     *
+     * @var bool
+     */
+    protected $listOrderOnOneProperty = false;
+
     public function __construct($request)
     {
         parent::__construct($request);
@@ -111,6 +125,9 @@ class defaultCtrl extends jController
             }
             if (isset($this->authConfig['filteredProperties'])) {
                 $this->filteredProperties = preg_split('/ *, */', $this->authConfig['filteredProperties']);
+            }
+            if (isset($this->authConfig['listOrderOnOneProperty'])) {
+                $this->listOrderOnOneProperty = (bool) $this->authConfig['listOrderOnOneProperty'];
             }
             $this->dbProfile = $this->authConfig['profile'];
             if (isset($this->authConfig['uploadsDirectory'])) {
@@ -148,7 +165,13 @@ class defaultCtrl extends jController
         if (($lo = $this->param('listorder'))
             && (in_array($lo, $this->propertiesForList))
         ) {
-            if (isset($listOrder[$lo]) && $listOrder[$lo] == 'asc') {
+            if ($this->listOrderOnOneProperty) {
+                $direction = (key($listOrder) === $lo && current($listOrder) == 'asc') ? 'desc' : 'asc';
+                $listOrder = array($lo => $direction);
+                if ($lo != 'login') {
+                    $listOrder['login'] = 'asc';
+                }
+            } elseif (isset($listOrder[$lo]) && $listOrder[$lo] == 'asc') {
                 $listOrder[$lo] = 'desc';
             } elseif (isset($listOrder[$lo]) && $listOrder[$lo] == 'desc') {
                 unset($listOrder[$lo]);
