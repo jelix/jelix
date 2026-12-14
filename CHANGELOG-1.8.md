@@ -9,6 +9,10 @@ Next
   controllers, `$requestAttributes`, or set by other router plugins or middlewares. These attributes can be used as data
   parameters for any components who need them. 
 - new `jRequest` methods: `setAttribute()`, `addAttributes()`, `getAttribute()` and `getAttributes()`. 
+- jauthdb_admin: The application configuration can have from now  a `jauthdb_admin` section where we can
+  have the `filteredProperties`, `listProperties`, `uploadsDirectory` and the `form` configuration parameters.
+- crud: `uploadsDirectory` can start with shortcut directories (`www:`, `var:`)
+
 
 1.8.31
 ------
