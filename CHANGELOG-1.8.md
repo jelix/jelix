@@ -14,6 +14,9 @@ Next
 - crud: `uploadsDirectory` can start with shortcut directories (`www:`, `var:`)
 - jauthdb_admin: new `listOrderOnOneProperty` parameter in the `jauthdb_admin` section, to sort the users list
   on one property at a time instead of a cumulative sorting.
+- fix(jauthdb_admin) users list: the number of users used by the pagination was the number of all users,
+  even when the list was filtered, so there were empty pages. The number of all users is now
+  in the new `totalRecordCount` template variable.
 
 
 1.8.31

@@ -212,7 +212,9 @@ class defaultCtrl extends jController
         $tpl->assign('controls', jForms::create($this->form, '___$$$___')->getControls());
         $tpl->assign('listPageSize', $this->listPageSize);
         $tpl->assign('page', $offset);
-        $tpl->assign('recordCount', $dao->countAll());
+        // number of users matching the filter, for the pagination, and number of all users
+        $tpl->assign('recordCount', $dao->countBy($cond));
+        $tpl->assign('totalRecordCount', $dao->countAll());
         $tpl->assign('cancreate', jAcl2::check('auth.users.create'));
         $tpl->assign('canview', jAcl2::check('auth.users.view'));
         $rep->body->assign('MAIN', $tpl->fetch('crud_list'));
