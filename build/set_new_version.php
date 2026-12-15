@@ -101,6 +101,7 @@ class BumpVersion  extends Command {
         foreach (ChangeVersion::TESTAPP_FILES as $file => $process) {
             passthru('git add "'.$file.'"');
         }
+        passthru('git add CHANGELOG-*');
         passthru('git commit -m "'.$message.'"');
         if ($tag) {
             passthru('git tag '.$tag);
