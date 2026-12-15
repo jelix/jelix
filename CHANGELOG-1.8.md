@@ -4,6 +4,9 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.32
+------
+
 - new method `jResponseHtml::addBodyClass()`
 - Requests objects have now attributes, that could be set via the new protected properties of
   controllers, `$requestAttributes`, or set by other router plugins or middlewares. These attributes can be used as data
@@ -17,7 +20,6 @@ Next
 - fix(jauthdb_admin) users list: the number of users used by the pagination was the number of all users,
   even when the list was filtered, so there were empty pages. The number of all users is now
   in the new `totalRecordCount` template variable.
-
 
 1.8.31
 ------
