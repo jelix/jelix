@@ -6,7 +6,7 @@
  * @author      Laurent Jouanneau
  * @contributor Julien Issler, Vincent Viaud
  *
- * @copyright   2006-2020 Laurent Jouanneau
+ * @copyright   2006-2026 Laurent Jouanneau
  * @copyright   2009 Julien Issler
  * @copyright   2011 Vincent Viaud
  *
@@ -385,6 +385,11 @@ class jAcl2DbUserGroup
      * @since 1.3
      */
     public static function clearCache()
+    {
+        self::$groups = null;
+    }
+
+    public static function clearSession()
     {
         self::$groups = null;
     }

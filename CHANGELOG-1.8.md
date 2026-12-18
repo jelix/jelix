@@ -4,6 +4,11 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.33
+------
+
+- Fix jAcl2: acl cache must not be deleted on the logout. Only session data related to jAcl2 should be deleted.
+
 1.8.32
 ------
 

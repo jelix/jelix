@@ -4,7 +4,7 @@
  * @subpackage  jacl2db_plugin
  *
  * @author      Laurent Jouanneau
- * @copyright   2006-2024 Laurent Jouanneau
+ * @copyright   2006-2026 Laurent Jouanneau
  *
  * @see        http://www.jelix.org
  * @licence     http://www.gnu.org/licenses/lgpl.html GNU Lesser General Public Licence, see LICENCE file
@@ -16,7 +16,7 @@
  * @package jelix
  * @subpackage jacl2db_driver
  */
-class dbcacheAcl2Driver implements jIAcl2Driver2
+class dbcacheAcl2Driver implements jIAcl2Driver3
 {
     public function __construct()
     {
@@ -222,10 +222,15 @@ class dbcacheAcl2Driver implements jIAcl2Driver2
      */
     public function clearCache()
     {
+        $this->clearSession();
+        jCache::flush('acl2db');
+    }
+
+    public function clearSession()
+    {
         $this->acl = array();
         $this->aclres = array();
         $this->anonacl = null;
         $this->anonaclres = array();
-        jCache::flush('acl2db');
     }
 }

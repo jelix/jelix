@@ -16,6 +16,7 @@
         <class name="jAcl2" file="classes/jAcl2.class.php"/>
         <class name="jIAcl2Driver" file="classes/jIAcl2Driver.iface.php"/>
         <class name="jIAcl2Driver2" file="classes/jIAcl2Driver2.iface.php"/>
+        <class name="jIAcl2Driver3" file="classes/jIAcl2Driver3.iface.php"/>
         <class name="jAcl2Authentication" file="classes/jAcl2Authentication.class.php"/>
         <class name="jAcl2JAuthAdapter" file="classes/jAcl2JAuthAdapter.class.php"/>
         <class name="jAcl2AuthAdapterInterface" file="classes/jAcl2AuthAdapterInterface.iface.php"/>
