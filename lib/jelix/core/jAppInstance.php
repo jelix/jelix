@@ -13,7 +13,8 @@ use Jelix\Core\Config;
 use Jelix\Core\Config\FrameworkRuntimeConfig;
 use Jelix\Core\Infos\FrameworkInfos;
 use Jelix\Core\Services;
-use DI\Container;
+use Jelix\PhpDI\ContainerLoader;
+use Psr\Container\ContainerInterface;
 
 /**
  * Store some application parameter for the current application.
@@ -80,8 +81,9 @@ class jAppInstance
     protected $_services;
 
     /**
-     * Container for injection dependencies
-     * @var DI\Container
+     * Container for injection dependencies.
+     *
+     * @var ContainerInterface
      */
     protected $_container;
 
@@ -454,7 +456,6 @@ class jAppInstance
     {
         if ($this->_allPluginsPath === null) {
             $frameworkInfo = FrameworkInfos::load();
-            $config = jApp::config();
             $compiler = new Config\FrameworkConfigCompiler(
                 $this,
                 $frameworkInfo,
@@ -597,32 +598,12 @@ class jAppInstance
         $this->_services = new Services();
     }
 
-    public function container(): Container
+    public function container(): ContainerInterface
     {
         if ($this->_container === null) {
-            $builder = new \DI\ContainerBuilder();
-            if (jApp::config()->compilation['force']) {
-                $builder->useAutowiring(true);
-                $builder->useAttributes(true);
-                $definitions = [LIB_PATH.'php-di.php'];
-                foreach($this->getEnabledModulesPaths() as $modulePath) {
-                    $path = $modulePath.DIRECTORY_SEPARATOR.'php-di.php';
-                    if (file_exists($path)) {
-                        $definitions[] = $path;
-                    }
-                }
-                $path = $this->appPath.'app/system/php-di.php';
-                if (file_exists($path)) {
-                    $definitions[] = $path;
-                }
-                $builder->addDefinitions($definitions);
-            } else {
-                $builder->enableCompilation($this->varLibPath . 'di/cache');
-                $builder->writeProxiesToFile(true, $this->varLibPath . 'di/proxies');
-            }
-
-            $this->_container = $builder->build();
+            $this->_container = ContainerLoader::load($this);
         }
+
         return $this->_container;
     }
 
