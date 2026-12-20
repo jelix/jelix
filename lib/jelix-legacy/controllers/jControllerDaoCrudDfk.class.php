@@ -9,7 +9,7 @@
  * @contributor  Thibault Piront (nuKs)
  * @contributor  Bruno Perles (brunto)
  *
- * @copyright    2007-2024 Laurent Jouanneau
+ * @copyright    2007-2026 Laurent Jouanneau
  * @copyright    2007 Thibault Piront
  * @copyright    2007,2008 Bastien Jaillot
  * @copyright    2011 Bruno PERLES
@@ -425,7 +425,7 @@ class jControllerDaoCrudDfk extends jController
 
             $this->_afterCreate($form, $id, $rep);
             if ($this->uploadsDirectory !== false) {
-                $form->saveAllFiles($this->uploadsDirectory);
+                $form->saveAllFiles(jFile::parseJelixPath($this->uploadsDirectory));
             }
 
             Forms::destroy($this->form);
@@ -598,7 +598,7 @@ class jControllerDaoCrudDfk extends jController
 
             $this->_afterUpdate($form, $id, $rep);
             if ($this->uploadsDirectory !== false) {
-                $form->saveAllFiles($this->uploadsDirectory);
+                $form->saveAllFiles(jFile::parseJelixPath($this->uploadsDirectory));
             }
 
             Forms::destroy($this->form, $id);

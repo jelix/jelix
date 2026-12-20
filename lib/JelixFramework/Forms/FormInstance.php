@@ -839,7 +839,8 @@ abstract class FormInstance
      *
      * @param string $controlName   the name of the upload control
      * @param string $path          path of the directory where to store the file. If it is not given,
-     *                              it will be stored under the var/uploads/_modulename~formname_/ directory
+     *                              it will be stored under the var/uploads/_modulename~formname_/ directory.
+     *                              The path must be an absolute path.
      * @param string $alternateName a new name for the file. If it is not given, the file
      *                              while be stored with the original name
      *
@@ -868,7 +869,8 @@ abstract class FormInstance
      * save all uploaded file in the given directory.
      *
      * @param string $path path of the directory where to store the file. If it is not given,
-     *                     it will be stored under the var/uploads/_modulename~formname_/ directory
+     *                     it will be stored under the var/uploads/_modulename~formname_/ directory.
+     *                     The given path must be an absolute path.
      */
     public function saveAllFiles($path = '')
     {

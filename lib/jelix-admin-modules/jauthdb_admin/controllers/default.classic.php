@@ -5,7 +5,7 @@
  * @subpackage  jauthdb_admin
  *
  * @author    Laurent Jouanneau
- * @copyright 2009-2025 Laurent Jouanneau
+ * @copyright 2009-2026 Laurent Jouanneau
  *
  * @see      http://jelix.org
  *
@@ -60,11 +60,52 @@ class defaultCtrl extends jController
 
     protected $authConfig;
 
+    /**
+     * directory where to save files that are uploaded from the profile form.
+     *
+     * Can be configured into the `uploadsDirectory` of the `[jauthdb_admin]` section.of the application configuration.
+     * or in the `uploadsDirectory` parameter of the jauth driver configuration (deprecated way)
+     * It can be an absolute path, or a relative path starting a shortcut like 'www:', 'var:' etc..
+     *
+     * @var string
+     */
     protected $uploadsDirectory = '';
 
+    /**
+     * List of properties to show in the list of users
+     *
+     * Can be configured into the `listProperties` of the `[jauthdb_admin]` section.of the application configuration.
+     * Or in the `listProperties` parameter of the jauth driver configuration (deprecated way).
+     * Property names should be separated by a comma in the configuration parameter.
+     *
+     * @var string[]
+     */
     protected $propertiesForList = array('login');
 
+    /**
+     * List of properties on which we can filter the list
+     *
+     * Can be configured into the `filteredProperties` of the `[jauthdb_admin]` section.of the application configuration.
+     * Or in the `filteredProperties` parameter of the jauth driver configuration (deprecated way).
+     * Property names should be separated by a comma in the configuration parameter.
+     *
+     * @var string[]
+     */
     protected $filteredProperties = array('login');
+
+    /**
+     * Sorting of the list on one property at a time.
+     *
+     * When false (default), the sorting is cumulative: each clicked property is added
+     * after the previous ones, and a third click on a property removes it from the sorting.
+     * When true, a click on a property sorts the list on it only (the login is kept as a
+     * second criteria), and a second click reverses the order.
+     *
+     * Can be configured into the `listOrderOnOneProperty` of the `[jauthdb_admin]` section of the application configuration.
+     *
+     * @var bool
+     */
+    protected $listOrderOnOneProperty = false;
 
     public function __construct($request)
     {
@@ -75,6 +116,11 @@ class defaultCtrl extends jController
         if (($driver == 'Db') || $hasDao) {
             $this->authConfig = $plugin->config[$driver];
             $this->dao = $this->authConfig['dao'];
+
+            if (isset(jApp::config()->jauthdb_admin) && is_array(jApp::config()->jauthdb_admin)) {
+                $this->authConfig = array_merge($this->authConfig, jApp::config()->jauthdb_admin);
+            }
+
             if (isset($this->authConfig['form'])) {
                 $this->form = $this->authConfig['form'];
             }
@@ -84,9 +130,12 @@ class defaultCtrl extends jController
             if (isset($this->authConfig['filteredProperties'])) {
                 $this->filteredProperties = preg_split('/ *, */', $this->authConfig['filteredProperties']);
             }
+            if (isset($this->authConfig['listOrderOnOneProperty'])) {
+                $this->listOrderOnOneProperty = (bool) $this->authConfig['listOrderOnOneProperty'];
+            }
             $this->dbProfile = $this->authConfig['profile'];
             if (isset($this->authConfig['uploadsDirectory'])) {
-                $this->uploadsDirectory = $this->authConfig['uploadsDirectory'];
+                $this->uploadsDirectory = jFile::parseJelixPath($this->authConfig['uploadsDirectory']);
             }
         }
     }
@@ -120,7 +169,13 @@ class defaultCtrl extends jController
         if (($lo = $this->param('listorder'))
             && (in_array($lo, $this->propertiesForList))
         ) {
-            if (isset($listOrder[$lo]) && $listOrder[$lo] == 'asc') {
+            if ($this->listOrderOnOneProperty) {
+                $direction = (key($listOrder) === $lo && current($listOrder) == 'asc') ? 'desc' : 'asc';
+                $listOrder = array($lo => $direction);
+                if ($lo != 'login') {
+                    $listOrder['login'] = 'asc';
+                }
+            } elseif (isset($listOrder[$lo]) && $listOrder[$lo] == 'asc') {
                 $listOrder[$lo] = 'desc';
             } elseif (isset($listOrder[$lo]) && $listOrder[$lo] == 'desc') {
                 unset($listOrder[$lo]);
@@ -161,7 +216,9 @@ class defaultCtrl extends jController
         $tpl->assign('controls', Forms::create($this->form, '___$$$___')->getControls());
         $tpl->assign('listPageSize', $this->listPageSize);
         $tpl->assign('page', $offset);
-        $tpl->assign('recordCount', $dao->countAll());
+        // number of users matching the filter, for the pagination, and number of all users
+        $tpl->assign('recordCount', $dao->countBy($cond));
+        $tpl->assign('totalRecordCount', $dao->countAll());
         $tpl->assign('cancreate', jAcl2::check('auth.users.create'));
         $tpl->assign('canview', jAcl2::check('auth.users.view'));
         $rep->body->assign('MAIN', $tpl->fetch('crud_list'));

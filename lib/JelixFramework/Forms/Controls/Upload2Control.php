@@ -323,7 +323,7 @@ class Upload2Control extends AbstractControl
      *
      * This method should be idempotent.
      *
-     * @param string $directoryPath  the directory where the file is supposed to be stored
+     * @param string $directoryPath  the directory where the file is supposed to be stored. Must be an absolute path.
      * @param string $alternateName
      * @return bool
      */

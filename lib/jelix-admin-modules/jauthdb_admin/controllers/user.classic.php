@@ -5,7 +5,7 @@
  * @subpackage  jauthdb_admin
  *
  * @author    Laurent Jouanneau
- * @copyright 2009-2025 Laurent Jouanneau
+ * @copyright 2009-2026 Laurent Jouanneau
  *
  * @see      http://jelix.org
  *
@@ -48,6 +48,14 @@ class userCtrl extends jController
 
     protected $authConfig;
 
+    /**
+     * directory where to save files that are uploaded from the profile form.
+     *
+     * Can be configured into the `uploadsDirectory` of the `[jauthdb_admin]` section.of the application configuration.
+     * It can be an absolute path, or a relative path starting a shortcut like 'www:', 'var:' etc..
+     *
+     * @var string
+     */
     protected $uploadsDirectory = '';
 
     public function __construct($request)
@@ -58,13 +66,18 @@ class userCtrl extends jController
         $hasDao = isset($plugin->config[$driver]['dao'], $plugin->config[$driver]['compatiblewithdb']) && $plugin->config[$driver]['compatiblewithdb'];
         if (($driver == 'Db') || $hasDao) {
             $this->authConfig = $plugin->config[$driver];
+
+            if (isset(jApp::config()->jauthdb_admin) && is_array(jApp::config()->jauthdb_admin)) {
+                $this->authConfig = array_merge($this->authConfig, jApp::config()->jauthdb_admin);
+            }
+
             $this->dao = $this->authConfig['dao'];
             if (isset($this->authConfig['form'])) {
                 $this->form = $this->authConfig['form'];
             }
             $this->dbProfile = $this->authConfig['profile'];
             if (isset($this->authConfig['uploadsDirectory'])) {
-                $this->uploadsDirectory = $this->authConfig['uploadsDirectory'];
+                $this->uploadsDirectory = jFile::parseJelixPath($this->authConfig['uploadsDirectory']);
             }
         }
     }

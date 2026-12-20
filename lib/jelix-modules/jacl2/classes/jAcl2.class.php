@@ -4,7 +4,7 @@
  * @subpackage  jacl2
  *
  * @author      Laurent Jouanneau
- * @copyright   2006-2020 Laurent Jouanneau
+ * @copyright   2006-2026 Laurent Jouanneau
  *
  * @see        http://www.jelix.org
  * @licence     http://www.gnu.org/licenses/lgpl.html GNU Lesser General Public Licence, see LICENCE file
@@ -14,6 +14,7 @@
 require __DIR__.'/jIAcl2Driver.iface.php';
 
 require __DIR__.'/jIAcl2Driver2.iface.php';
+require __DIR__.'/jIAcl2Driver3.iface.php';
 
 /**
  * Main class to query the acl system, and to know value of a right.
@@ -28,7 +29,7 @@ require __DIR__.'/jIAcl2Driver2.iface.php';
 class jAcl2
 {
     /**
-     * @var null|jIAcl2Driver|jIAcl2Driver2
+     * @var null|jIAcl2Driver|jIAcl2Driver2|jIAcl2Driver3
      */
     protected static $driver;
 
@@ -42,7 +43,7 @@ class jAcl2
     /**
      * load the acl2 driver.
      *
-     * @return jIAcl2Driver|jIAcl2Driver2
+     * @return jIAcl2Driver|jIAcl2Driver2|jIAcl2Driver3
      */
     protected static function _getDriver()
     {
@@ -53,7 +54,7 @@ class jAcl2
                 throw new jException('jacl2~errors.driver.notfound', $db);
             }
 
-            // @var jIAcl2Driver|jIAcl2Driver2
+            // @var jIAcl2Driver|jIAcl2Driver2|jIAcl2Driver3
             self::$driver = jApp::loadPlugin($db, 'acl2', '.acl2.php', $config->acl2['driver'].'Acl2Driver', $config->acl2);
             if (is_null(self::$driver)) {
                 throw new jException('jacl2~errors.driver.notfound', $db);
@@ -108,6 +109,19 @@ class jAcl2
     {
         $dr = self::_getDriver();
         $dr->clearCache();
+    }
+
+    /**
+     * clear session cache.
+     *
+     * @since 1.8.33
+     */
+    public static function clearSession()
+    {
+        $dr = self::_getDriver();
+        if ($dr instanceof jIAcl2Driver3) {
+            $dr->clearSession();
+        }
     }
 
     /**

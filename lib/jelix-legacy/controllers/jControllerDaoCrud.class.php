@@ -10,7 +10,7 @@
  * @contributor  Mickael Fradin, Bruno Perles
  * @contributor  Vincent Morel
  *
- * @copyright    2007-2024 Laurent Jouanneau
+ * @copyright    2007-2026 Laurent Jouanneau
  * @copyright    2007 Thibault Piront
  * @copyright    2007,2008 Bastien Jaillot
  * @copyright    2009 Mickael Fradin, 2011 Bruno Perles
@@ -143,6 +143,8 @@ class jControllerDaoCrud extends jController
      * Set it to false if you want to handle yourself the uploaded files.
      * Set it with an empty string if you want to stored files in the default
      * var/uploads directory.
+     *
+     * Path should be an absolute path, or a relative path starting with a shortcut like 'var:', 'www:' etc..
      *
      * @var false|string
      */
@@ -454,7 +456,7 @@ class jControllerDaoCrud extends jController
 
             $this->_afterCreate($form, $id, $rep);
             if ($this->uploadsDirectory !== false) {
-                $form->saveAllFiles($this->uploadsDirectory);
+                $form->saveAllFiles(jFile::parseJelixPath($this->uploadsDirectory));
             }
             Forms::destroy($this->form);
 
@@ -613,7 +615,7 @@ class jControllerDaoCrud extends jController
 
             $this->_afterUpdate($form, $id, $rep);
             if ($this->uploadsDirectory !== false) {
-                $form->saveAllFiles($this->uploadsDirectory);
+                $form->saveAllFiles(jFile::parseJelixPath($this->uploadsDirectory));
             }
 
             Forms::destroy($this->form, $id);
