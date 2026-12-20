@@ -13,6 +13,8 @@ use Jelix\Core\Config;
 use Jelix\Core\Config\FrameworkRuntimeConfig;
 use Jelix\Core\Infos\FrameworkInfos;
 use Jelix\Core\Services;
+use Jelix\PhpDI\ContainerLoader;
+use Psr\Container\ContainerInterface;
 
 /**
  * Store some application parameter for the current application.
@@ -77,6 +79,13 @@ class jAppInstance
      * @var Services
      */
     protected $_services;
+
+    /**
+     * Container for injection dependencies.
+     *
+     * @var ContainerInterface
+     */
+    protected $_container;
 
     /**
      * @var FrameworkInfos
@@ -447,7 +456,6 @@ class jAppInstance
     {
         if ($this->_allPluginsPath === null) {
             $frameworkInfo = FrameworkInfos::load();
-            $config = jApp::config();
             $compiler = new Config\FrameworkConfigCompiler(
                 $this,
                 $frameworkInfo,
@@ -588,6 +596,15 @@ class jAppInstance
     public function reloadServices()
     {
         $this->_services = new Services();
+    }
+
+    public function container(): ContainerInterface
+    {
+        if ($this->_container === null) {
+            $this->_container = ContainerLoader::load($this);
+        }
+
+        return $this->_container;
     }
 
     /**

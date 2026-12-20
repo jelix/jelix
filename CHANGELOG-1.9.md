@@ -24,6 +24,14 @@ New features
   - forms
   - template files having the `ctpl` extension (syntax v2 of Castor)
   - Daos
+  - PHP-DI definitions files
+- if you need to generate some files after the installation, like compilation as for forms, daos etc, 
+  you can declare a class (into the module configurator) that implements the `Jelix\Installer\WarmUp\WarmupLauncherInterface`
+  interface, and it will be called during the warmup step of the installation or by the file watcher.
+
+- Integration of the PHP-DI library, a dependency injection container. Each module can bring its own definitions into 
+  a php-di.php file at its root. The application can also have its definition into a `app/system/php-di.php` file.
+  An helper function for PHP-DI definitions is available : `Jelix\PhpDI\config`, to get the value of the application configuration.
 
 - The `charset` configuration property is deprecated. You should keep the default value
   to UTF-8. If not, convert your locales and other data to UTF-8 as the support

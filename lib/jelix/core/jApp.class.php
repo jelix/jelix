@@ -15,6 +15,7 @@
 use Jelix\Core\Config\AppConfig;
 use Jelix\Core\Config\FrameworkRuntimeConfig;
 use Jelix\Core\Infos\FrameworkInfos;
+use Psr\Container\ContainerInterface;
 
 /**
  * @method static void                   setConfig($config, ?FrameworkRuntimeConfig $runtimeConfig = null)
@@ -43,6 +44,7 @@ use Jelix\Core\Infos\FrameworkInfos;
  * @method        static                 reloadServices()
  * @method static void                   declareLocalesDir($basePath)
  * @method static string[]               getDeclaredLocalesDir()
+ * @method static ContainerInterface     container()
  */
 class jApp
 {

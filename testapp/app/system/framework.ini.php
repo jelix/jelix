@@ -42,6 +42,9 @@ type=cmdline
 config="newep/config.ini.php"
 type=classic
 
+[warmup]
+launchers[]="\Testapp\Tests\WarmupForHello"
+
 [module:jelix_tests]
 enabled=on
 [module:testapp]

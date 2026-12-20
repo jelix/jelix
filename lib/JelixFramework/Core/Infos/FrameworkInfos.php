@@ -73,6 +73,16 @@ class FrameworkInfos
     protected $disableInstallers;
 
     /**
+     * @var array
+     */
+    protected $warmUpLauncherClasses = array();
+
+    /**
+     * @var array
+     */
+    protected $localWarmUpLauncherClasses = array();
+
+    /**
      * FrameworkInfos constructor.
      *
      * @param string $frameworkFile      the path to the framework.ini.php file
@@ -120,23 +130,34 @@ class FrameworkInfos
                 continue;
             }
 
-            if (!preg_match('/^entrypoint\:(.*)$/', $section, $m)) {
-                continue;
-            }
-            $name = $m[1];
-            $configValue = $iniFile->getValue('config', $section);
-            $typeValue = $iniFile->getValue('type', $section);
-            if ($typeValue === null) {
-                $typeValue = '';
-            }
-            if ($configValue) {
-                if ($isLocal) {
-                    $ep = $this->addLocalEntryPointInfo($name, $configValue, $typeValue);
-                } else {
-                    $ep = $this->addEntryPointInfo($name, $configValue, $typeValue);
+            if (preg_match('/^entrypoint\:(.*)$/', $section, $m)) {
+                $name = $m[1];
+                $configValue = $iniFile->getValue('config', $section);
+                $typeValue = $iniFile->getValue('type', $section);
+                if ($typeValue === null) {
+                    $typeValue = '';
                 }
-                if ($iniFile->getValue('default', $section)) {
-                    $this->defaultEntryPoint = $ep->getId();
+                if ($configValue) {
+                    if ($isLocal) {
+                        $ep = $this->addLocalEntryPointInfo($name, $configValue, $typeValue);
+                    } else {
+                        $ep = $this->addEntryPointInfo($name, $configValue, $typeValue);
+                    }
+                    if ($iniFile->getValue('default', $section)) {
+                        $this->defaultEntryPoint = $ep->getId();
+                    }
+                }
+            } else if ($section == 'warmup') {
+                $launchers = $iniFile->getValue('launchers', 'warmup');
+                if (is_string($launchers) && $launchers != '') {
+                    $launchers = [$launchers];
+                }
+                if (is_array($launchers)) {
+                    if ($isLocal) {
+                        $this->localWarmUpLauncherClasses = array_merge($this->localWarmUpLauncherClasses, $launchers);
+                    } else {
+                        $this->warmUpLauncherClasses = array_merge($this->warmUpLauncherClasses, $launchers);
+                    }
                 }
             }
         }
@@ -383,6 +404,48 @@ class FrameworkInfos
         return (bool) $this->disableInstallers;
     }
 
+
+
+    public function addWarmUpLauncherClasses(array $classes)
+    {
+        foreach ($classes as $class) {
+            if (!in_array($class, $this->warmUpLauncherClasses)) {
+                $this->warmUpLauncherClasses[] = $class;
+            }
+        }
+    }
+
+    public function addLocalWarmUpLauncherClasses(array $classes)
+    {
+        if (!$this->iniLocalFile) {
+            throw new \UnexpectedValueException('no local framework ini file has been given to FrameworkInfos');
+        }
+        foreach ($classes as $class) {
+            if (!in_array($class, $this->localWarmUpLauncherClasses)) {
+                $this->localWarmUpLauncherClasses[] = $class;
+            }
+        }
+    }
+
+    public function removeWarmUpLauncherClasses(array $classes)
+    {
+        foreach ($classes as $class) {
+            if (($key = array_search($class, $this->warmUpLauncherClasses)) !== false) {
+                unset($this->warmUpLauncherClasses[$key]);
+            }
+            if (($key = array_search($class, $this->localWarmUpLauncherClasses)) !== false) {
+                unset($this->localWarmUpLauncherClasses[$key]);
+            }
+        }
+    }
+
+    public function getWarmUpLauncherClasses()
+    {
+        return array_merge($this->warmUpLauncherClasses, $this->localWarmUpLauncherClasses);
+    }
+
+
+
     public function save()
     {
         $this->updateIni();
@@ -414,6 +477,13 @@ class FrameworkInfos
             $this->iniFile->removeValue('disableInstallers', 'installation');
         }
 
+        if ($this->warmUpLauncherClasses) {
+            $this->iniFile->setValue('launchers', $this->warmUpLauncherClasses, 'warmup');
+        }
+        else {
+            $this->iniFile->removeValue('launchers', 'warmup');
+        }
+
         if ($this->iniLocalFile) {
             foreach ($this->localEntrypoints as $item) {
                 $this->updateEntrypointSection($this->iniLocalFile, $item);
@@ -421,6 +491,13 @@ class FrameworkInfos
 
             foreach ($this->localModules as $module) {
                 $this->updateModuleSection($this->iniLocalFile, $module);
+            }
+
+            if ($this->localWarmUpLauncherClasses) {
+                $this->iniLocalFile->setValue('launchers', $this->localWarmUpLauncherClasses, 'warmup');
+            }
+            else {
+                $this->iniLocalFile->removeValue('launchers', 'warmup');
             }
 
         }
