@@ -235,6 +235,7 @@ class jAcl2DbUserGroup
         $usergrp->login = $login;
         $usergrp->id_aclgrp = $groupid;
         $dao->insert($usergrp);
+        jAcl2::clearCache();
     }
 
     /**
@@ -246,6 +247,7 @@ class jAcl2DbUserGroup
     public static function removeUserFromGroup($login, $groupid)
     {
         jDao::get('jacl2db~jacl2usergroup', 'jacl2_profile')->delete($login, $groupid);
+        jAcl2::clearCache();
     }
 
     /**
@@ -355,6 +357,7 @@ class jAcl2DbUserGroup
         jDao::get('jacl2db~jacl2usergroup', 'jacl2_profile')->deleteByGroup($groupid);
         // remove the group itself
         jDao::get('jacl2db~jacl2group', 'jacl2_profile')->delete($groupid);
+        jAcl2::clearCache();
     }
 
     /**
