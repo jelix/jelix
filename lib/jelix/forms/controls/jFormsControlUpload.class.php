@@ -113,6 +113,21 @@ class jFormsControlUpload extends jFormsControl
         return parent::isModified();
     }
 
+    /**
+     *  Save the uploaded file into the given directory, under the original filename, or under the name given
+     *  into $alternateName
+     *
+     *  If there is already a file with that name, it will be overwritten. If you don't want this behavior, you
+     *  can call getUniqueFileName to have a unique name.
+     *
+     *  This method should be idempotent.
+     *
+     * @param string $directoryPath the directory where to save the file. Must be an absolute path.
+     * @param string $alternateName the filename under the file should be stored. If not given, it will be the name
+     *                              given by the http request
+     * @param bool $deletePreviousFile
+     * @return bool true if the file has been saved
+     */
     public function saveFile($directoryPath, $alternateName = '', $deletePreviousFile = true)
     {
         if (!isset($_FILES[$this->ref]) || $_FILES[$this->ref]['error'] != UPLOAD_ERR_OK) {

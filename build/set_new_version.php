@@ -1,7 +1,7 @@
 <?php
 /**
  * @author      Laurent Jouanneau
- * @copyright   2018-2025 Laurent Jouanneau
+ * @copyright   2018-2026 Laurent Jouanneau
  * @link        http://jelix.org
  * @licence     GNU General Public Licence see LICENCE file or http://www.gnu.org/licenses/gpl.html
  */
@@ -34,10 +34,16 @@ class BumpVersion  extends Command {
             ->addArgument(
                 'nextVersion',
                 InputArgument::OPTIONAL,
-                'Version of the development version for the futur release'
+                'Version of the development version for the futur release. If missing, it will be the next patch version.'
             )
             ->addOption(
                 'no-commit',
+                '',
+                InputOption::VALUE_NONE,
+                ''
+            )
+            ->addOption(
+                'no-next-version',
                 '',
                 InputOption::VALUE_NONE,
                 ''
@@ -62,7 +68,6 @@ class BumpVersion  extends Command {
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         $strVersion = $input->getArgument('version');
-        $strNextVersion = $input->getArgument('nextVersion');
         $output->writeln("version $strVersion.");
 
         $path = $input->getOption('path');
@@ -81,8 +86,12 @@ class BumpVersion  extends Command {
             $this->commitChange("Release Jelix $strVersion", 'v'.$strVersion);
         }
 
-        if ($strNextVersion) {
-
+        if (!$input->getOption('no-next-version')) {
+            $strNextVersion = $input->getArgument('nextVersion');
+            if (!$strNextVersion) {
+                $version = \Jelix\Version\Parser::parse($strVersion);
+                $strNextVersion = $version->getNextPatchVersion().'-pre';
+            }
             $modifier->changeVersionInJelix($strNextVersion);
             if (!$input->getOption('no-testapp')) {
                 $modifier->changeVersionInTestapp($strNextVersion);
@@ -102,6 +111,7 @@ class BumpVersion  extends Command {
         foreach (ChangeVersion::TESTAPP_FILES as $file => $process) {
             passthru('git add "'.$file.'"');
         }
+        passthru('git add CHANGELOG-*');
         passthru('git commit -m "'.$message.'"');
         if ($tag) {
             passthru('git tag '.$tag);

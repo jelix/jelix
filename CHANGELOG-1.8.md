@@ -4,11 +4,27 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.33
+------
+
+- Fix jAcl2: acl cache must not be deleted on the logout. Only session data related to jAcl2 should be deleted.
+
+1.8.32
+------
+
 - new method `jResponseHtml::addBodyClass()`
 - Requests objects have now attributes, that could be set via the new protected properties of
   controllers, `$requestAttributes`, or set by other router plugins or middlewares. These attributes can be used as data
   parameters for any components who need them. 
 - new `jRequest` methods: `setAttribute()`, `addAttributes()`, `getAttribute()` and `getAttributes()`. 
+- jauthdb_admin: The application configuration can have from now  a `jauthdb_admin` section where we can
+  have the `filteredProperties`, `listProperties`, `uploadsDirectory` and the `form` configuration parameters.
+- crud: `uploadsDirectory` can start with shortcut directories (`www:`, `var:`)
+- jauthdb_admin: new `listOrderOnOneProperty` parameter in the `jauthdb_admin` section, to sort the users list
+  on one property at a time instead of a cumulative sorting.
+- fix(jauthdb_admin) users list: the number of users used by the pagination was the number of all users,
+  even when the list was filtered, so there were empty pages. The number of all users is now
+  in the new `totalRecordCount` template variable.
 
 1.8.31
 ------

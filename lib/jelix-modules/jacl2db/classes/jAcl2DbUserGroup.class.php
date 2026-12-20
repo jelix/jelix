@@ -6,7 +6,7 @@
  * @author      Laurent Jouanneau
  * @contributor Julien Issler, Vincent Viaud
  *
- * @copyright   2006-2020 Laurent Jouanneau
+ * @copyright   2006-2026 Laurent Jouanneau
  * @copyright   2009 Julien Issler
  * @copyright   2011 Vincent Viaud
  *
@@ -235,6 +235,7 @@ class jAcl2DbUserGroup
         $usergrp->login = $login;
         $usergrp->id_aclgrp = $groupid;
         $dao->insert($usergrp);
+        jAcl2::clearCache();
     }
 
     /**
@@ -246,6 +247,7 @@ class jAcl2DbUserGroup
     public static function removeUserFromGroup($login, $groupid)
     {
         jDao::get('jacl2db~jacl2usergroup', 'jacl2_profile')->delete($login, $groupid);
+        jAcl2::clearCache();
     }
 
     /**
@@ -355,6 +357,7 @@ class jAcl2DbUserGroup
         jDao::get('jacl2db~jacl2usergroup', 'jacl2_profile')->deleteByGroup($groupid);
         // remove the group itself
         jDao::get('jacl2db~jacl2group', 'jacl2_profile')->delete($groupid);
+        jAcl2::clearCache();
     }
 
     /**
@@ -385,6 +388,11 @@ class jAcl2DbUserGroup
      * @since 1.3
      */
     public static function clearCache()
+    {
+        self::$groups = null;
+    }
+
+    public static function clearSession()
     {
         self::$groups = null;
     }
