@@ -4,6 +4,9 @@ Changes into Jelix 1.8
 Next
 ----
 
+- Fix(jAcl2) acl cache must be deleted when adding/removing a user to/from a group
+- Default position of the debug bar has changed to "center"
+
 1.8.33
 ------
 

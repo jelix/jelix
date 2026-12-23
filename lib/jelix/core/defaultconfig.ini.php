@@ -117,7 +117,7 @@ minifyEntryPoint=minify.php
 
 [debugbar]
 plugins="sqllog,sessiondata,defaultlog"
-defaultPosition=right
+defaultPosition=center
 errors_openon=error
 
 [error_handling]
