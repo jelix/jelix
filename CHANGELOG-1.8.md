@@ -4,6 +4,11 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.35
+------
+
+Just to make packagist happy. It doesn't allow tag changes anymore.
+
 1.8.34
 ------
 
