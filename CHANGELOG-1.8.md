@@ -14,6 +14,7 @@ Next
     - view of account's details
 - Fix(jAcl2) acl cache must be deleted when adding/removing a user to/from a group
 - Default position of the debug bar has changed to "center"
+- Upgrade PHPMailer to 7.5.2
 
 1.8.33
 ------
