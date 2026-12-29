@@ -29,7 +29,7 @@ class defaultCtrl extends jController
         'preupdate' => array('jacl2.rights.and' => array('auth.users.view', 'auth.users.modify')),
         'editupdate' => array('jacl2.rights.and' => array('auth.users.view', 'auth.users.modify')),
         'saveupdate' => array('jacl2.rights.and' => array('auth.users.view', 'auth.users.modify')),
-        'deleteconfirm' => array('jacl2.rights.and' => array('auth.users.view', 'auth.users.delete')),
+        'confirmdelete' => array('jacl2.rights.and' => array('auth.users.view', 'auth.users.delete')),
         'delete' => array('jacl2.rights.and' => array('auth.users.view', 'auth.users.delete')),
     );
 

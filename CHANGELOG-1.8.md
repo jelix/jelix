@@ -4,6 +4,14 @@ Changes into Jelix 1.8
 Next
 ----
 
+1.8.34
+------
+
+- fix(admin) bad rights on some controllers of jauthdb_admin and jacl2db_admin
+  Some page were readable even if the user had no rights:
+    - list of all groups rights
+    - confirmation of user deletion (but cannot be deleted)
+    - view of account's details
 - Fix(jAcl2) acl cache must be deleted when adding/removing a user to/from a group
 - Default position of the debug bar has changed to "center"
 

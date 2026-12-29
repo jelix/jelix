@@ -18,7 +18,9 @@
 class groupsCtrl extends jController
 {
     public $pluginParams = array(
+
         'index'      => array('jacl2.right' => 'acl.group.view'),
+        'allrights'      => array('jacl2.right' => 'acl.group.view'),
         'groupsList'      => array('jacl2.right' => 'acl.group.view'),
         'autocomplete'      => array('jacl2.right' => 'acl.group.view'),
         'rights'     => array('jacl2.rights.and' => array('acl.group.view')),

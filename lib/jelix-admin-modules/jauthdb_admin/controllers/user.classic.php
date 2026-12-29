@@ -18,7 +18,7 @@
 class userCtrl extends jController
 {
     public $pluginParams = array(
-        'view' => array('jacl2.right' => 'auth.user.view'),
+        'index' => array('jacl2.right' => 'auth.user.view'),
         'preupdate' => array('jacl2.rights.and' => array('auth.user.view', 'auth.user.modify')),
         'editupdate' => array('jacl2.rights.and' => array('auth.user.view', 'auth.user.modify')),
         'saveupdate' => array('jacl2.rights.and' => array('auth.user.view', 'auth.user.modify')),
