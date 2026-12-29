@@ -23,7 +23,7 @@
  * @deprecated
  * @see jFramework::version()
  */
-define('JELIX_VERSION', '1.8.35');
+define('JELIX_VERSION', '1.8.36-pre');
 
 /*
  * base of namespace path used in xml files of jelix
